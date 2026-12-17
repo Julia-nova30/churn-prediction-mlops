@@ -31,26 +31,26 @@ CSV-файл кладётся в `data/raw/telco_churn.csv`.
 ## Запуск
 
 ### 1. Переменные окружения
-```bash
+bash
 cp .env.example .env
 
-2. ETL: загрузка данных в PostgreSQL
+### 2. ETL: загрузка данных в PostgreSQL
 bash
 docker compose up -d db
 python3 src/etl_pipeline.py
 Скрипт создаёт схемы raw, cleaned, enriched, features, загружает CSV в raw, применяет sql/schema.sql и sql/layers.sql, печатает проверочные запросы из sql/queries.sql.
 
-3. Локальный запуск API
+### 3. Локальный запуск API
 bash
 uvicorn api.main:app --port 8000
 Swagger UI: http://localhost:8000/docs
 Проверка: http://localhost:8000/health
 
-4. Docker Compose (полный запуск)
+### 4. Docker Compose (полный запуск)
 bash
 docker compose build --no-cache api
 docker compose up
-5. Тесты и покрытие
+### 5. Тесты и покрытие
 bash
 python -m pytest tests/ --cov=api --cov-report=term-missing
 Покрытие api/main.py — 100%, 3 теста проходят.
