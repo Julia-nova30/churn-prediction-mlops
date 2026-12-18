@@ -49,13 +49,11 @@ Swagger UI: http://localhost:8000/docs
 Проверка: http://localhost:8000/health
 
 ### 4. Docker Compose (полный запуск)
-bash
-docker compose build --no-cache api
-docker compose up
+- docker compose build --no-cache api
+- docker compose up
 ### 5. Тесты и покрытие
-bash
-python -m pytest tests/ --cov=api --cov-report=term-missing
-Покрытие api/main.py - 100%, 3 теста проходят.
+- python -m pytest tests/ --cov=api --cov-report=term-missing
+- Покрытие api/main.py - 100%, 3 теста проходят.
 
 Результаты моделей
 Модель	Accuracy	Precision	Recall	F1	ROC-AUC
@@ -72,19 +70,19 @@ LightGBM	0.7587	0.5312	0.7727	0.6296	0.8490
 На исходных признаках не удаётся одновременно достичь Precision ≥ 0.70 и Recall ≥ 0.65. При подъёме порога для Precision = 0.70 Recall падает до ~0.003. Это ограничение текущего набора признаков и требует обогащения (например, поведенческими данными из CRM) либо пересмотра бизнес-требований.
 
 Используемые технологии
-Python 3.12, PyTorch не использовался (только классический ML)
+- Python 3.12, PyTorch не использовался (только классический ML)
 
-pandas, numpy, scikit-learn 1.9.1, xgboost, lightgbm, joblib
+- pandas, numpy, scikit-learn 1.9.1, xgboost, lightgbm, joblib
 
-SQLAlchemy, psycopg2, PostgreSQL 15
+- SQLAlchemy, psycopg2, PostgreSQL 15
 
-FastAPI, Pydantic, uvicorn
+- FastAPI, Pydantic, uvicorn
 
-pytest, pytest-cov, httpx
+- pytest, pytest-cov, httpx
 
-Docker, Docker Compose
+- Docker, Docker Compose
 
-Отчет и презентация
-docs/report.pdf - итоговый отчет (5–15 страниц)
+## Отчет и презентация
+- docs/report.pdf - итоговый отчет (5–15 страниц)
 
-docs/presentation.pdf - презентация (10–15 слайдов)
+- docs/presentation.pdf - презентация (10–15 слайдов)
