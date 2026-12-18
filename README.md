@@ -30,23 +30,20 @@ CSV-файл кладётся в `data/raw/telco_churn.csv`.
 
 ## Запуск
 
-git clone https://github.com/Julia-nova30/churn-prediction-mlops.git
+- git clone https://github.com/Julia-nova30/churn-prediction-mlops.git
 
 ### 1. Переменные окружения
-bash
-cp .env.example .env
+- cp .env.example .env
 
 ### 2. ETL: загрузка данных в PostgreSQL
-bash
-docker compose up -d db
-python3 src/etl_pipeline.py
-Скрипт создаёт схемы raw, cleaned, enriched, features, загружает CSV в raw, применяет sql/schema.sql и sql/layers.sql, печатает проверочные запросы из sql/queries.sql.
+- docker compose up -d db
+- python3 src/etl_pipeline.py
+- Скрипт создаёт схемы raw, cleaned, enriched, features, загружает CSV в raw, применяет sql/schema.sql и sql/layers.sql, печатает проверочные запросы из sql/queries.sql.
 
 ### 3. Локальный запуск API
-bash
-uvicorn api.main:app --port 8000
-Swagger UI: http://localhost:8000/docs
-Проверка: http://localhost:8000/health
+- uvicorn api.main:app --port 8000
+- Swagger UI: http://localhost:8000/docs
+- Проверка: http://localhost:8000/health
 
 ### 4. Docker Compose (полный запуск)
 - docker compose build --no-cache api
@@ -55,18 +52,18 @@ Swagger UI: http://localhost:8000/docs
 - python -m pytest tests/ --cov=api --cov-report=term-missing
 - Покрытие api/main.py - 100%, 3 теста проходят.
 
-Результаты моделей
+**Результаты моделей**
 Модель	Accuracy	Precision	Recall	F1	ROC-AUC
 LogisticRegression	0.7551	0.5258	0.7914	0.6318	0.8490
 RandomForest	0.7573	0.5287	0.7888	0.6330	0.8435
 XGBoost	0.7445	0.5117	0.8182	0.6296	0.8437
 LightGBM	0.7587	0.5312	0.7727	0.6296	0.8490
-Финальная модель: RandomForest, порог классификации 0.489 (подобран по максимальному F1).
-Метрики: Accuracy 0.7708, Precision 0.5477, Recall 0.7834, F1 0.6447, ROC-AUC 0.8449.
+**Финальная модель:** RandomForest, порог классификации 0.489 (подобран по максимальному F1).
+**Метрики:** Accuracy 0.7708, Precision 0.5477, Recall 0.7834, F1 0.6447, ROC-AUC 0.8449.
 
-Топ-признаки (feature importance): tenure, TotalCharges, contract_two_year, MonthlyCharges, AvgMonthlySpend, internet_fiber.
+**Топ-признаки** (feature importance): tenure, TotalCharges, contract_two_year, MonthlyCharges, AvgMonthlySpend, internet_fiber.
 
-Ограничение
+**Ограничение**
 На исходных признаках не удаётся одновременно достичь Precision ≥ 0.70 и Recall ≥ 0.65. При подъёме порога для Precision = 0.70 Recall падает до ~0.003. Это ограничение текущего набора признаков и требует обогащения (например, поведенческими данными из CRM) либо пересмотра бизнес-требований.
 
 Используемые технологии
