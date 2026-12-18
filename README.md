@@ -80,6 +80,6 @@ LightGBM	0.7587	0.5312	0.7727	0.6296	0.8490
 - Docker, Docker Compose
 
 ## Отчет и презентация
-- docs/report.pdf - итоговый отчет (5–15 страниц)
+- docs/report.pdf - итоговый отчет
 
-- docs/presentation.pdf - презентация (10–15 слайдов)
+- docs/presentation.pdf - презентация
